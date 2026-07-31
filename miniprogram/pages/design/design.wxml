@@ -1,0 +1,182 @@
+<!--pages/design/design.wxml - 言叶设计系统-->
+<view class="ds-page">
+
+  <!-- ========== 01 概览 ========== -->
+  <block wx:if="{{tab === 0}}">
+    <view class="hero card">
+      <view class="kicker">YANYE DESIGN SYSTEM</view>
+      <view class="hero-title">言叶 UI</view>
+      <view class="hero-desc">为「把这句话说给TA」打造的温暖纸感设计语言，让每一句话都被温柔以待。</view>
+      <view class="hero-meta">
+        <view class="ver-badge"><text>v1.0.0</text></view>
+        <text class="hero-count">48 Tokens · 24 组件</text>
+      </view>
+    </view>
+
+    <view class="stat-row">
+      <view class="stat card"><text class="stat-num">48</text><text class="stat-label">设计令牌</text></view>
+      <view class="stat card"><text class="stat-num">24</text><text class="stat-label">基础组件</text></view>
+      <view class="stat card"><text class="stat-num">12</text><text class="stat-label">设计规范</text></view>
+    </view>
+
+    <view class="sec-head">
+      <text class="sec-title">快速入口</text>
+      <text class="sec-count">4 个模块</text>
+    </view>
+
+    <view class="entry-grid">
+      <view class="entry card" bindtap="onEntry" data-tab="1">
+        <view class="entry-ic"><view class="ic-drop"></view></view>
+        <text class="entry-name">色彩系统</text>
+        <text class="entry-desc">品牌 · 中性 · 语义</text>
+      </view>
+      <view class="entry card" bindtap="onEntry" data-tab="2">
+        <view class="entry-ic"><text class="ic-t">T</text></view>
+        <text class="entry-name">字体排版</text>
+        <text class="entry-desc">字族 · 字号 · 字重</text>
+      </view>
+      <view class="entry card" bindtap="onEntry" data-tab="3">
+        <view class="entry-ic">
+          <view class="ic-grid"><view class="g"></view><view class="g"></view><view class="g"></view><view class="g"></view></view>
+        </view>
+        <text class="entry-name">基础组件</text>
+        <text class="entry-desc">按钮 · 标签 · 列表</text>
+      </view>
+      <view class="entry card" bindtap="onEntry" data-tab="principle">
+        <view class="entry-ic"><view class="ic-book"></view></view>
+        <text class="entry-name">设计原则</text>
+        <text class="entry-desc">友好 · 清晰 · 一致</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- ========== 02 色彩 ========== -->
+  <block wx:if="{{tab === 1}}">
+    <view class="card">
+      <view class="card-head"><text class="card-title">品牌色</text><text class="card-count">3 色</text></view>
+      <view class="c-row">
+        <view class="c-swatch main" style="background:#B5502A"></view>
+        <view class="c-info"><text class="c-name">柿红 · 品牌主色</text><text class="c-use">主要按钮 / 选中态 / 强调</text></view>
+        <text class="c-hex">#B5502A</text>
+      </view>
+      <view class="c-row">
+        <view class="c-swatch" style="background:#F5E6DD"></view>
+        <view class="c-info"><text class="c-name">浅柿 · 辅助底色</text><text class="c-use">徽标底 / 选中底 / 图标底</text></view>
+        <text class="c-hex">#F5E6DD</text>
+      </view>
+      <view class="c-row">
+        <view class="c-swatch" style="background:#8F3E1F"></view>
+        <view class="c-info"><text class="c-name">深柿 · 按压态</text><text class="c-use">按钮按压 / 深度强调</text></view>
+        <text class="c-hex">#8F3E1F</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head"><text class="card-title">中性色</text><text class="card-count">8 色</text></view>
+      <view class="n-grid">
+        <view class="n-item" wx:for="{{neutrals}}" wx:key="hex">
+          <view class="n-swatch {{item.light ? 'with-line' : ''}}" style="background:{{item.hex}}"></view>
+          <text class="n-name">{{item.name}}</text>
+          <text class="n-hex">{{item.hex}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head"><text class="card-title">语义色</text><text class="card-count">3 色</text></view>
+      <view class="s-row">
+        <view class="s-item"><view class="s-swatch" style="background:#7BA688"></view><text class="s-name">成功</text><text class="s-hex">#7BA688</text></view>
+        <view class="s-item"><view class="s-swatch" style="background:#D4A574"></view><text class="s-name">提醒</text><text class="s-hex">#D4A574</text></view>
+        <view class="s-item"><view class="s-swatch" style="background:#C26A6A"></view><text class="s-name">错误</text><text class="s-hex">#C26A6A</text></view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ========== 03 字体 ========== -->
+  <block wx:if="{{tab === 2}}">
+    <view class="card">
+      <view class="card-head"><text class="card-title">字体家族</text><text class="card-count">2 族</text></view>
+      <view class="f-row">
+        <text class="f-sample serif" style="font-size:64rpx">言叶</text>
+        <view class="f-info"><text class="f-name">标题字体</text><text class="f-family">Songti / Noto Serif SC</text></view>
+      </view>
+      <view class="f-row">
+        <text class="f-sample">把这句话说给TA</text>
+        <view class="f-info"><text class="f-name">正文字体</text><text class="f-family">PingFang SC / 系统黑体</text></view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head"><text class="card-title">字号阶梯</text><text class="card-count">6 级</text></view>
+      <view class="t-row" wx:for="{{typeScale}}" wx:key="spec">
+        <text class="t-sample {{item.serif ? 'serif' : ''}}" style="font-size:{{item.size}}rpx;font-weight:{{item.weight}}">{{item.text}}</text>
+        <text class="t-spec">{{item.spec}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head"><text class="card-title">字重</text><text class="card-count">4 档</text></view>
+      <view class="t-row"><text class="t-sample serif" style="font-weight:300">把这句话说给TA</text><text class="t-spec">Serif Light 300</text></view>
+      <view class="t-row"><text class="t-sample" style="font-weight:400">把这句话说给TA</text><text class="t-spec">Regular 400</text></view>
+      <view class="t-row"><text class="t-sample" style="font-weight:600">把这句话说给TA</text><text class="t-spec">SemiBold 600</text></view>
+      <view class="t-row"><text class="t-sample" style="font-weight:700">把这句话说给TA</text><text class="t-spec">Bold 700</text></view>
+    </view>
+  </block>
+
+  <!-- ========== 04 组件 ========== -->
+  <block wx:if="{{tab === 3}}">
+    <view class="card">
+      <view class="card-head"><text class="card-title">按钮</text><text class="card-count">4 态</text></view>
+      <view class="btn-ds btn-main">主要按钮</view>
+      <view class="btn-ds btn-plain">次要按钮</view>
+      <view class="btn-ds btn-alert">警示按钮</view>
+      <view class="btn-ds btn-off">禁用状态</view>
+    </view>
+
+    <view class="card">
+      <view class="card-head"><text class="card-title">标签</text><text class="card-count">5 式</text></view>
+      <view class="chip-row">
+        <view class="chip">默认</view>
+        <view class="chip on">选中</view>
+        <view class="chip ok">成功</view>
+        <view class="chip warn">提醒</view>
+        <view class="chip err">错误</view>
+      </view>
+    </view>
+
+    <view class="card cells">
+      <view class="card-head"><text class="card-title">列表 Cell</text><text class="card-count">3 行</text></view>
+      <view class="cell"><text class="cell-title">场景选择</text><text class="cell-value">生日</text><text class="cell-arrow">›</text></view>
+      <view class="cell"><text class="cell-title">卡片样式</text><text class="cell-value">简约</text><text class="cell-arrow">›</text></view>
+      <view class="cell last"><text class="cell-title">接收提醒</text><view class="sw on"><view class="sw-knob"></view></view></view>
+    </view>
+
+    <view class="card">
+      <view class="card-head"><text class="card-title">输入</text><text class="card-count">2 式</text></view>
+      <view class="search"><view class="ic-search"></view><text class="search-ph">搜索一句话</text></view>
+      <view class="field"><text class="field-label">说给谁</text><input class="field-input" placeholder="例如：妈妈" placeholder-class="ph" disabled /></view>
+    </view>
+  </block>
+
+  <!-- 底部胶囊 Tab -->
+  <view class="tabbar">
+    <view class="tab-pill">
+      <view class="tab-item {{tab === 0 ? 'active' : ''}}" bindtap="onTab" data-i="0">
+        <view class="ic-home"></view>
+        <text class="tab-label">概览</text>
+      </view>
+      <view class="tab-item {{tab === 1 ? 'active' : ''}}" bindtap="onTab" data-i="1">
+        <view class="ic-drop"></view>
+        <text class="tab-label">色彩</text>
+      </view>
+      <view class="tab-item {{tab === 2 ? 'active' : ''}}" bindtap="onTab" data-i="2">
+        <text class="ic-t">T</text>
+        <text class="tab-label">字体</text>
+      </view>
+      <view class="tab-item {{tab === 3 ? 'active' : ''}}" bindtap="onTab" data-i="3">
+        <view class="ic-grid"><view class="g"></view><view class="g"></view><view class="g"></view><view class="g"></view></view>
+        <text class="tab-label">组件</text>
+      </view>
+    </view>
+  </view>
+</view>

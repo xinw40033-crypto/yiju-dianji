@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/scene/scene",
+    "pages/card/card",
+    "pages/preview/preview",
+    "pages/receiver/receiver"
+  ],
+  "window": {
+    "backgroundColor": "#f6f1e7",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#f6f1e7",
+    "navigationBarTitleText": "把这句话说给TA",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

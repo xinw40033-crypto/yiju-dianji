@@ -1,0 +1,30 @@
+<!--pages/scene/scene.wxml - 选场景页-->
+<view class="page-container safe-bottom">
+  <!-- 场景问题 -->
+  <view class="scene-q">想对{{objectName}}说点什么？</view>
+
+  <!-- 场景标签 -->
+  <view class="chips-wrap">
+    <view
+      class="chip {{activeScene === item.key ? 'active' : ''}}"
+      wx:for="{{scenes}}"
+      wx:key="key"
+      bindtap="onSelectScene"
+      data-key="{{item.key}}"
+    >{{item.name}}</view>
+  </view>
+
+  <!-- 话术预览：信笺卡（横线纸） -->
+  <view class="msg-card paper-card" wx:if="{{currentMsg}}">
+    <view class="letter-lines msg-quote-wrap">
+      <view class="msg-quote">“{{currentMsg.text}}”</view>
+    </view>
+    <view class="msg-from">— 给{{objectName}}的{{sceneName}}</view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="btn-row">
+    <view class="btn-secondary btn-half" bindtap="onChangeMsg">换一句</view>
+    <view class="btn-primary btn-half" bindtap="onSelectMsg">选这句 →</view>
+  </view>
+</view>

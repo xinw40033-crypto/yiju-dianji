@@ -1,0 +1,25 @@
+<!--pages/card/card.wxml - 话术卡片页-->
+<view class="page-container safe-bottom">
+  <!-- 场景标签：小方印 + 说明 -->
+  <view class="scene-cap">
+    <text class="seal-dot">写</text>
+    <text class="scene-cap-text">给{{objectName}}的 · {{sceneName}}</text>
+  </view>
+
+  <!-- 大字号信笺卡（横线纸） -->
+  <view class="msg-card paper-card">
+    <view class="letter-lines msg-quote-wrap">
+      <view class="msg-quote">“{{text}}”</view>
+      <view class="msg-from" wx:if="{{customSign || defaultSign}}">{{customSign || defaultSign}}</view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="btn-row">
+    <view class="btn-secondary btn-half" bindtap="onChangeMsg">↻ 换一句</view>
+    <view class="btn-secondary btn-half" bindtap="onEditSign">✎ 改署名</view>
+  </view>
+
+  <!-- 预览发送按钮 -->
+  <view class="btn-primary" bindtap="onPreview">预览 & 发送</view>
+</view>

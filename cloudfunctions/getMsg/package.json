@@ -1,0 +1,9 @@
+{
+  "name": "getMsg",
+  "version": "1.0.0",
+  "description": "按对象+场景随机取一条话术",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

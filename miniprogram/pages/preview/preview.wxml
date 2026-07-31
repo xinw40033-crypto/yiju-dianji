@@ -1,0 +1,35 @@
+<!--pages/preview/preview.wxml - 预览发送页-->
+<view class="page-container">
+  <!-- 模拟聊天头部 -->
+  <view class="chat-head">
+    <view class="chat-avatar">{{avatarEmoji}}</view>
+    <text class="chat-name">{{chatName}}</text>
+  </view>
+
+  <!-- 聊天区域 -->
+  <view class="chat-body">
+    <view class="bubble bubble-out">
+      <text class="bubble-text">{{text}}</text>
+      <text class="bubble-sign" wx:if="{{sign}}">{{sign}}</text>
+    </view>
+  </view>
+
+  <!-- 转发操作区 -->
+  <view class="share-area">
+    <view class="share-title">转发给</view>
+    <view class="share-hint">点击下方按钮，选择要发送的好友或群聊</view>
+
+    <!-- 分享按钮（微信原生转发） -->
+    <button class="btn-primary share-btn" open-type="share">
+      转发给 TA
+    </button>
+
+    <!-- 保存图片备选 -->
+    <view class="save-btn" bindtap="onSaveImage">
+      <text>📷 生成图片保存</text>
+    </view>
+  </view>
+
+  <!-- 隐藏的 canvas，用于生成图片 -->
+  <canvas type="2d" id="shareCanvas" class="share-canvas"></canvas>
+</view>

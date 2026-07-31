@@ -1,0 +1,42 @@
+<!--pages/index/index.wxml - 首页「书信质感」-->
+<view class="page-container safe-bottom">
+  <!-- 大标题：宋体墨色，"说给谁"落朱砂 -->
+  <view class="home-title">
+    今天，想把这句话<text class="accent">说给谁</text>？
+  </view>
+  <view class="home-subtitle">{{greeting}}。选一个人，挑句话，把心意寄出去</view>
+
+  <!-- 4 个对象入口：信封式卡片，邮票框 emoji -->
+  <view class="obj-list">
+    <view class="obj-item paper-card" wx:for="{{objects}}" wx:key="key" bindtap="onSelectObject" data-key="{{item.key}}">
+      <view class="stamp"><text class="stamp-emoji">{{item.emoji}}</text></view>
+      <view class="obj-info">
+        <text class="obj-name">{{item.name}}</text>
+        <text class="obj-desc">{{item.desc}}</text>
+      </view>
+      <text class="obj-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 今日一句：信笺卡（横线纸 + 小方印 + 邮戳 + 火漆印）；点击直达卡片编辑页，长按复制 -->
+  <view class="today-card paper-card" wx:if="{{today}}" bindtap="onTapToday" bindlongpress="onCopyToday">
+    <view class="today-header">
+      <view class="seal-label">
+        <text class="seal-dot">今</text>
+        <text class="today-label">今日一句</text>
+      </view>
+      <view class="postmark">{{dateText}}</view>
+    </view>
+    <view class="letter-lines today-letter">
+      <view class="letter-text">“{{today.text}}”</view>
+      <view class="letter-sign" wx:if="{{today.sign}}">{{today.sign}}</view>
+    </view>
+    <view class="today-footer">
+      <text class="today-hint">长按可抄下这句</text>
+      <view class="today-cta">
+        <text class="cta-text">做成卡片</text>
+        <view class="wax-seal">寄</view>
+      </view>
+    </view>
+  </view>
+</view>

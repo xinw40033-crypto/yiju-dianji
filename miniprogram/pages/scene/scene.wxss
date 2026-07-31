@@ -1,0 +1,88 @@
+/* pages/scene/scene.wxss - 选场景页（书信组件见 app.wxss） */
+
+.scene-q {
+  font-family: var(--serif-cn);
+  font-size: 38rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 2rpx;
+  margin-bottom: 32rpx;
+}
+
+/* 场景标签：信笺白 chip，选中落朱砂 */
+.chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+.chip {
+  font-size: 26rpx;
+  padding: 14rpx 30rpx;
+  border-radius: 14rpx;
+  background: var(--letter);
+  border: 1rpx solid var(--line-warm);
+  color: var(--ink-2);
+  font-weight: 500;
+  letter-spacing: 1rpx;
+  transition: transform 0.15s ease;
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+.chip.active {
+  background: linear-gradient(160deg, #c2483c, #a33227);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4rpx 16rpx rgba(178, 58, 48, 0.28);
+}
+
+/* 话术预览信笺卡 */
+.msg-card {
+  flex: 1;
+  padding: 44rpx 36rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 280rpx;
+  margin-bottom: 32rpx;
+}
+
+.msg-quote-wrap {
+  /* 覆盖全局 56rpx 线距，与大字号行高对齐 */
+  background: repeating-linear-gradient(to bottom,
+      transparent 0, transparent 62rpx,
+      #e7dcc4 62rpx, #e7dcc4 64rpx);
+}
+
+.msg-quote {
+  font-family: var(--serif-cn);
+  font-size: 35rpx;
+  line-height: 64rpx;
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+
+.msg-from {
+  font-family: var(--serif-cn);
+  font-size: 22rpx;
+  color: var(--ink-3);
+  margin-top: 28rpx;
+  text-align: right;
+  letter-spacing: 1rpx;
+}
+
+/* 底部按钮 */
+.btn-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn-half {
+  flex: 1;
+}

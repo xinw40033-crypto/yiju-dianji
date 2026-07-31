@@ -1,0 +1,25 @@
+<!--pages/receiver/receiver.wxml - 接收方落地页-->
+<view class="page-container safe-bottom">
+  <!-- 来信卡片 -->
+  <view class="r-card paper-card">
+    <view class="r-head">
+      <view class="r-who">{{fromName}} 给你留了一句话</view>
+      <view class="wax-seal">启</view>
+    </view>
+
+    <view class="letter-lines r-letter">
+      <view class="r-msg">“{{text}}”</view>
+      <view class="r-sign" wx:if="{{sign}}">{{sign}}</view>
+    </view>
+
+    <view class="r-sub">来自「把这句话说给 TA」小程序</view>
+
+    <!-- 裂变入口 -->
+    <view class="btn-primary r-action" bindtap="onReply">也回一句给 TA</view>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="r-footer">
+    <text class="r-footer-text">每一份关心都值得被回应</text>
+  </view>
+</view>
